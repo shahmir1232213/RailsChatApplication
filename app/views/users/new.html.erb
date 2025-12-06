@@ -1,0 +1,29 @@
+<h1>Sign up</h1>
+
+<%= form_with model: @users, local: true do |f| %>
+
+  <div>
+    <%= f.label :name %><br>
+    <%= f.text_field :name %>
+  </div>
+
+  <div>
+    <%= f.label :email %><br>
+    <%= f.email_field :email %>
+  </div>
+
+  <div>
+    <%= f.label :password_digest %><br>
+    <%= f.password_field :password_digest %>
+  </div>
+
+  <div>
+    <%= f.label :role %><br>
+    <%= f.text_field :role %>
+  </div>
+
+  <div>
+    <%= f.submit "Create Account" %>
+  </div>
+
+<% end %>

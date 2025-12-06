@@ -1,0 +1,28 @@
+<h1>Users#index</h1>
+<p>Find me in app/views/users/index.html.erb</p>
+<%= link_to "Create Post", new_post_path %>
+
+<% @posts.each do |post| %>
+  <div class="post">
+    <h2><%= post.title %></h2>
+    <p><%= post.body %></p>
+    <p><em>By User ID: <%= post.user_id %></em></p>
+
+    <h4>Add a Comment</h4>
+    <%= form_with(url:comments_path, local: true) do |f| %>
+      <div>
+        <%= f.label :body, "Your Comment" %><br>
+        <%= f.text_area :body %>
+      </div>
+      <div>
+        <%= f.hidden_field :commentable_id, value: post.id %> <!-- Assuming you have current_user -->
+        <%= f.hidden_field :commentable_type, value: "Post" %> <!-- Assuming you have current_user -->
+        <%= f.submit "Post Comment" %>
+      </div>
+    <% end %>
+  </div>
+<% end %>
+
+<h1>Complaint Posts</h1>
+
+ <%# form_with url: comments_path, scope: :comment, local: true do |f| %>
